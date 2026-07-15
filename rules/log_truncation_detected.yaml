@@ -1,0 +1,14 @@
+id: log_truncation_detected
+name: Monitored Log File Truncated
+description: >
+  The log file Warden is watching shrank in size between polls — the file
+  was truncated, rotated abnormally, or wiped out from under the watcher.
+  Only fires in `warden watch` mode.
+severity: critical
+mitre:
+  tactic: Defense Evasion
+  technique: T1070.002
+  technique_name: Indicator Removal - Clear Linux or Mac System Logs
+match:
+  source: watcher
+  event_type: log_truncated

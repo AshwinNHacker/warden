@@ -1,0 +1,19 @@
+id: ssh_bruteforce_then_success
+name: SSH Login Success Following Repeated Failures
+description: >
+  3 or more failed logins immediately followed by a success from the same
+  source IP — suggests the brute-force attempt eventually worked, or a
+  legitimate user is badly fat-fingering their password. Worth a look
+  either way.
+severity: critical
+mitre:
+  tactic: Credential Access
+  technique: T1110.001
+  technique_name: Brute Force - Password Guessing
+match:
+  source: sshd
+  event_type: auth_failure
+correlate:
+  group_by: src_ip
+  window_seconds: 120
+  threshold: 3

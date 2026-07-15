@@ -1,0 +1,15 @@
+id: base64_encoded_exec
+name: Base64-Decoded Command Execution
+description: >
+  A base64-encoded payload is being decoded and piped straight into a
+  shell — a common way to smuggle a malicious command past naive log
+  review or basic string-matching AV signatures. Applies to exec events
+  from any source.
+severity: high
+mitre:
+  tactic: Defense Evasion
+  technique: T1140
+  technique_name: Deobfuscate/Decode Files or Information
+match:
+  event_type: exec
+  command_regex: 'base64\s+(-d|--decode).*\|\s*(bash|sh|zsh)'

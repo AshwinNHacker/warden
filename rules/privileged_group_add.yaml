@@ -1,0 +1,14 @@
+id: privileged_group_add
+name: User Added to Privileged Group
+description: >
+  An account was added to sudo/wheel/admin/root — a direct, high-impact
+  privilege escalation or persistence step.
+severity: high
+mitre:
+  tactic: Privilege Escalation
+  technique: T1098
+  technique_name: Account Manipulation
+match:
+  source: usermod
+  event_type: account_modified
+  command_regex: '^(sudo|wheel|admin|root)$'

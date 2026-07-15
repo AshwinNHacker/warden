@@ -1,0 +1,15 @@
+id: sudo_privesc_sensitive
+name: Sudo Escalation to Sensitive Binary
+description: >
+  A sudo invocation targeting a binary commonly abused for privilege
+  escalation or persistence (shells, editors used for GTFOBins-style
+  breakout, passwd/visudo, cron).
+severity: high
+mitre:
+  tactic: Privilege Escalation
+  technique: T1548.003
+  technique_name: Abuse Elevation Control Mechanism - Sudo and Sudo Caching
+match:
+  source: sudo
+  event_type: exec
+  command_regex: '(^|/)(bash|sh|zsh|vim|vi|nano|less|more|awk|python[23]?|perl)\b.*(-c\s|--command|/bin/sh|/bin/bash)?|(^|/)(visudo|passwd|crontab)\b'

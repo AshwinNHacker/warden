@@ -1,0 +1,14 @@
+id: reverse_shell_pattern
+name: Possible Reverse Shell Execution
+description: >
+  Command line matches a well-known reverse-shell one-liner pattern
+  (netcat -e, bash -i redirected to /dev/tcp, Python socket shell, etc).
+  Applies to exec events from any source.
+severity: critical
+mitre:
+  tactic: Command and Control
+  technique: T1059
+  technique_name: Command and Scripting Interpreter
+match:
+  event_type: exec
+  command_regex: '(nc\s+.*-e\s|/dev/tcp/|bash\s+-i\s*>&|python[23]?\s+-c\s+.*socket\.|socat\s+.*exec|perl\s+-e\s+.*socket)'

@@ -1,0 +1,14 @@
+id: log_tamper_command
+name: Log Tampering Command Executed
+description: >
+  A command that clears, truncates, or shreds log files / shell history —
+  a classic indicator-removal step taken right after an intrusion. Applies
+  to exec events from any source (sudo-invoked or auditd-observed).
+severity: critical
+mitre:
+  tactic: Defense Evasion
+  technique: T1070.002
+  technique_name: Indicator Removal - Clear Linux or Mac System Logs
+match:
+  event_type: exec
+  command_regex: '(>\s*/var/log/|shred\s+.*log|rm\s+-rf\s+/var/log|history\s+-c|:\s*>\s*/var/log)'

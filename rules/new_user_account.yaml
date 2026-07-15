@@ -1,0 +1,14 @@
+id: new_user_account
+name: New Local User Account Created
+description: >
+  A new local user account was created. Legitimate during onboarding,
+  suspicious immediately after other alerts (e.g. following a successful
+  brute force) — correlate by timing with other alerts.
+severity: medium
+mitre:
+  tactic: Persistence
+  technique: T1136.001
+  technique_name: Create Account - Local Account
+match:
+  source: useradd
+  event_type: account_created
